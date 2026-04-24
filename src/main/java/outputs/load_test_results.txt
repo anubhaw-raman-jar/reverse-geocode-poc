@@ -1,0 +1,30 @@
+Expensive Approach:
+
+=== Load Test Results ===
+Total requests  : 10000
+Threads         : 50
+Total duration  : 249017ms
+Throughput      : 40 req/sec
+Avg latency     : 1242ms
+Min latency     : 36ms
+Max latency     : 4183ms
+Success         : 10000
+Failed          : 0
+
+BUILD SUCCESSFUL in 4m 10s
+
+
+Optimal Approach:
+
+=== Load Test Results ===
+Total requests  : 10000
+Threads         : 50
+Total duration  : 9426ms
+Throughput      : 1060 req/sec
+Avg latency     : 46ms
+Min latency     : 0ms
+Max latency     : 1159ms
+Success         : 10000
+Failed          : 0
+
+BUILD SUCCESSFUL in 10s

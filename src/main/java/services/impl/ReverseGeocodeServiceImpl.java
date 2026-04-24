@@ -50,7 +50,7 @@ public class ReverseGeocodeServiceImpl implements ReverseGeocodeService {
             Geometry geometry = geoJsonReader.read(objectMapper.writeValueAsString(feature.get(ReverseGeocodeConstants.GEOMETRY)));
 
             // insert the district's bounding box into tree, with its features as its value
-            spatialIndex.insert(geometry.getEnvelopeInternal(), feature);
+            spatialIndex.insert(geometry.getEnvelopeInternal(), new Object[] {geometry, feature.get(ReverseGeocodeConstants.PROPERTIES)});
         }
     }
 
@@ -67,8 +67,7 @@ public class ReverseGeocodeServiceImpl implements ReverseGeocodeService {
         // return null if either of the candidates is missing
         if (req.latitude() == null || req.longitude() == null) return null;
 
-        // create GeoJsonReader and GeometryFactory objects locally since they are not thread-safe
-        GeoJsonReader geoJsonReader = new GeoJsonReader();
+        // create GeometryFactory object locally since it is not thread-safe
         GeometryFactory geometryFactory = new GeometryFactory();
 
         // create JTS point for request coordinates
@@ -76,20 +75,18 @@ public class ReverseGeocodeServiceImpl implements ReverseGeocodeService {
 
         // Phase-1: query the spatial index to get the candidate districts (cities) whose bounding boxes contain the point
         @SuppressWarnings("unchecked")
-        List<JsonNode> candidates = spatialIndex.query(point.getEnvelopeInternal());
+        List<Object[]> candidates = spatialIndex.query(point.getEnvelopeInternal());
 
         // Phase-2: run a precise polygon check on each candidate
-        for (JsonNode feature : candidates) {
+        for (Object[] entry : candidates) {
 
             // convert geometry node of candidate into JTS Geometry object
-            JsonNode geometryNode = feature.get(ReverseGeocodeConstants.GEOMETRY);
-            String geometryJson = objectMapper.writeValueAsString(geometryNode);
-            Geometry geometry = geoJsonReader.read(geometryJson);
+            Geometry geometry = (Geometry) entry[0];
+            JsonNode properties = (JsonNode) entry[1];
 
             // check if point is inside or on the boundary of the current district (city) polygon
             if (geometry.covers(point)) {
                 // if present, build the response object using properties of the matched district
-                JsonNode properties = feature.get(ReverseGeocodeConstants.PROPERTIES);
                 LocationResponse locationResponse = new LocationResponse();
                 locationResponse.setCity(reverseGeocodeHelper.getTextOrNull(properties, ReverseGeocodeConstants.CITY_PROPERTY_FIELD));
                 locationResponse.setState(reverseGeocodeHelper.getTextOrNull(properties, ReverseGeocodeConstants.STATE_PROPERTY_FIELD));

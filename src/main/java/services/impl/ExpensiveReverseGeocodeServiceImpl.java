@@ -10,13 +10,11 @@ import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geom.Point;
-import org.locationtech.jts.index.strtree.STRtree;
 import org.locationtech.jts.io.geojson.GeoJsonReader;
 import services.ReverseGeocodeService;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.List;
 
 public class ExpensiveReverseGeocodeServiceImpl implements ReverseGeocodeService {
 
