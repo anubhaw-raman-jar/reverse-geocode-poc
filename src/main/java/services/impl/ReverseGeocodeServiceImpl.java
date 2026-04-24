@@ -20,8 +20,6 @@ import java.util.List;
 
 public class ReverseGeocodeServiceImpl implements ReverseGeocodeService {
 
-    private final GeometryFactory geometryFactory;
-    private final GeoJsonReader geoJsonReader;
     private final ObjectMapper objectMapper;
     private final STRtree spatialIndex;
     private final ReverseGeocodeHelper reverseGeocodeHelper;
@@ -34,9 +32,10 @@ public class ReverseGeocodeServiceImpl implements ReverseGeocodeService {
      */
     public ReverseGeocodeServiceImpl() throws Exception {
         this.objectMapper = new ObjectMapper();
-        this.geometryFactory = new GeometryFactory();
-        this.geoJsonReader = new GeoJsonReader();
         this.reverseGeocodeHelper = new ReverseGeocodeHelper();
+
+        // not thread-safe, so creating locally
+        GeoJsonReader geoJsonReader = new GeoJsonReader();
 
         // read the entire GeoJSON file from disk
         String geoJsonFile = Files.readString(Path.of(ReverseGeocodeConstants.FILEPATH));
@@ -67,6 +66,10 @@ public class ReverseGeocodeServiceImpl implements ReverseGeocodeService {
     public LocationResponse reverseGeocodeIndia(LocationRequest req) throws Exception {
         // return null if either of the candidates is missing
         if (req.latitude() == null || req.longitude() == null) return null;
+
+        // create GeoJsonReader and GeometryFactory objects locally since they are not thread-safe
+        GeoJsonReader geoJsonReader = new GeoJsonReader();
+        GeometryFactory geometryFactory = new GeometryFactory();
 
         // create JTS point for request coordinates
         Point point = geometryFactory.createPoint(new Coordinate(req.longitude(), req.latitude()));

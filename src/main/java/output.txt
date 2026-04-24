@@ -1,32 +1,88 @@
-Coordinates               City                      State                          Country
-----------------------------------------------------------------------------------------------------
-12.9716, 77.5946          Bangalore                 Karnataka                      India
-28.6139, 77.209           New Delhi                 NCT of Delhi                   India
-19.076, 72.8777           Mumbai Suburban           Maharashtra                    India
-13.0827, 80.2707          Chennai                   Tamil Nadu                     India
-22.5726, 88.3639          Kolkata                   West Bengal                    India
-17.385, 78.4867           Hyderabad                 Andhra Pradesh                 India
-23.0225, 72.5714          Ahmadabad                 Gujarat                        India
-18.5204, 73.8567          Pune                      Maharashtra                    India
-26.9124, 75.7873          Jaipur                    Rajasthan                      India
-12.2958, 76.6394          Mysore                    Karnataka                      India
-15.3173, 75.7139          Gadag                     Karnataka                      India
-11.0168, 76.9558          Coimbatore                Tamil Nadu                     India
-21.1458, 79.0882          Nagpur                    Maharashtra                    India
-25.3176, 82.9739          Varanasi                  Uttar Pradesh                  India
-26.8467, 80.9462          Lucknow                   Uttar Pradesh                  India
-30.7333, 76.7794          Chandigarh                Chandigarh                     India
-23.2599, 77.4126          Bhopal                    Madhya Pradesh                 India
-20.2961, 85.8245          Khordha                   Odisha                         India
-8.5241, 76.9366           Thiruvananthapuram        Kerala                         India
-11.6643, 78.146           Salem                     Tamil Nadu                     India
-15.8497, 74.4977          Belgaum                   Karnataka                      India
-16.216, 77.3566           Raichur                   Karnataka                      India
-24.5854, 73.7125          Udaipur                   Rajasthan                      India
-27.1767, 78.0081          Agra                      Uttar Pradesh                  India
-31.1048, 77.1734          Shimla                    Himachal Pradesh               India
-25.0961, 85.3131          Nalanda                   Bihar                          India
-29.9457, 78.1642          Hardwar                   Uttarakhand                    India
-9.9252, 78.1198           Madurai                   Tamil Nadu                     India
-23.1765, 75.7885          Ujjain                    Madhya Pradesh                 India
-14.4426, 75.9359          Davanagere                Karnataka                      India
+Expensive Approach:
+
+Coordinates               City                      State                          Country         Time Taken
+--------------------------------------------------------------------------------------------------------------
+12.9716, 77.5946          Bangalore                 Karnataka                      India           92ms
+28.6139, 77.209           New Delhi                 NCT of Delhi                   India           348ms
+22.5726, 88.3639          Kolkata                   West Bengal                    India           249ms
+19.076, 72.8777           Mumbai Suburban           Maharashtra                    India           278ms
+13.0827, 80.2707          Chennai                   Tamil Nadu                     India           76ms
+17.385, 78.4867           Hyderabad                 Andhra Pradesh                 India           141ms
+23.0225, 72.5714          Ahmadabad                 Gujarat                        India           11ms
+18.5204, 73.8567          Pune                      Maharashtra                    India           354ms
+26.9124, 75.7873          Jaipur                    Rajasthan                      India           148ms
+12.2958, 76.6394          Mysore                    Karnataka                      India           284ms
+15.3173, 75.7139          Gadag                     Karnataka                      India           119ms
+11.0168, 76.9558          Coimbatore                Tamil Nadu                     India           85ms
+21.1458, 79.0882          Nagpur                    Maharashtra                    India           284ms
+25.3176, 82.9739          Varanasi                  Uttar Pradesh                  India           460ms
+26.8467, 80.9462          Lucknow                   Uttar Pradesh                  India           264ms
+30.7333, 76.7794          Chandigarh                Chandigarh                     India           76ms
+23.2599, 77.4126          Bhopal                    Madhya Pradesh                 India           62ms
+20.2961, 85.8245          Khordha                   Odisha                         India           240ms
+8.5241, 76.9366           Thiruvananthapuram        Kerala                         India           435ms
+11.6643, 78.146           Salem                     Tamil Nadu                     India           373ms
+15.8497, 74.4977          Belgaum                   Karnataka                      India           44ms
+16.216, 77.3566           Raichur                   Karnataka                      India           355ms
+24.5854, 73.7125          Udaipur                   Rajasthan                      India           446ms
+27.1767, 78.0081          Agra                      Uttar Pradesh                  India           2ms
+31.1048, 77.1734          Shimla                    Himachal Pradesh               India           384ms
+25.0961, 85.3131          Nalanda                   Bihar                          India           282ms
+29.9457, 78.1642          Hardwar                   Uttarakhand                    India           136ms
+9.9252, 78.1198           Madurai                   Tamil Nadu                     India           261ms
+23.1765, 75.7885          Ujjain                    Madhya Pradesh                 India           448ms
+14.4426, 75.9359          Davanagere                Karnataka                      India           98ms
+26.1433, 91.7898          Kamrup Metropolitan       Assam                          India           229ms
+23.7307, 92.7173          Aizawl                    Mizoram                        India           6ms
+23.42, 87.01              Bankura                   West Bengal                    India           35ms
+22.3, 87.2                Pashchim Medinipur        West Bengal                    India           334ms
+25.4182, 86.1272          Begusarai                 Bihar                          India           42ms
+12.92, 79.13              Vellore                   Tamil Nadu                     India           454ms
+27.0844, 93.6053          Papum Pare                Arunanchal Pradesh             India           331ms
+
+BUILD SUCCESSFUL in 9s
+
+
+Optimal Approach:
+
+Coordinates               City                      State                          Country         Time Taken
+--------------------------------------------------------------------------------------------------------------
+12.9716, 77.5946          Bangalore                 Karnataka                      India           14ms
+28.6139, 77.209           New Delhi                 NCT of Delhi                   India           0ms
+22.5726, 88.3639          Kolkata                   West Bengal                    India           103ms
+19.076, 72.8777           Mumbai Suburban           Maharashtra                    India           1ms
+13.0827, 80.2707          Chennai                   Tamil Nadu                     India           2ms
+17.385, 78.4867           Hyderabad                 Andhra Pradesh                 India           0ms
+23.0225, 72.5714          Ahmadabad                 Gujarat                        India           6ms
+18.5204, 73.8567          Pune                      Maharashtra                    India           1ms
+26.9124, 75.7873          Jaipur                    Rajasthan                      India           1ms
+12.2958, 76.6394          Mysore                    Karnataka                      India           2ms
+15.3173, 75.7139          Gadag                     Karnataka                      India           2ms
+11.0168, 76.9558          Coimbatore                Tamil Nadu                     India           1ms
+21.1458, 79.0882          Nagpur                    Maharashtra                    India           1ms
+25.3176, 82.9739          Varanasi                  Uttar Pradesh                  India           1ms
+26.8467, 80.9462          Lucknow                   Uttar Pradesh                  India           1ms
+30.7333, 76.7794          Chandigarh                Chandigarh                     India           1ms
+23.2599, 77.4126          Bhopal                    Madhya Pradesh                 India           4ms
+20.2961, 85.8245          Khordha                   Odisha                         India           1ms
+8.5241, 76.9366           Thiruvananthapuram        Kerala                         India           1ms
+11.6643, 78.146           Salem                     Tamil Nadu                     India           1ms
+15.8497, 74.4977          Belgaum                   Karnataka                      India           3ms
+16.216, 77.3566           Raichur                   Karnataka                      India           1ms
+24.5854, 73.7125          Udaipur                   Rajasthan                      India           1ms
+27.1767, 78.0081          Agra                      Uttar Pradesh                  India           1ms
+31.1048, 77.1734          Shimla                    Himachal Pradesh               India           1ms
+25.0961, 85.3131          Nalanda                   Bihar                          India           1ms
+29.9457, 78.1642          Hardwar                   Uttarakhand                    India           0ms
+9.9252, 78.1198           Madurai                   Tamil Nadu                     India           1ms
+23.1765, 75.7885          Ujjain                    Madhya Pradesh                 India           1ms
+14.4426, 75.9359          Davanagere                Karnataka                      India           1ms
+26.1433, 91.7898          Kamrup Metropolitan       Assam                          India           1ms
+23.7307, 92.7173          Aizawl                    Mizoram                        India           1ms
+23.42, 87.01              Bankura                   West Bengal                    India           1ms
+22.3, 87.2                Pashchim Medinipur        West Bengal                    India           1ms
+25.4182, 86.1272          Begusarai                 Bihar                          India           1ms
+12.92, 79.13              Vellore                   Tamil Nadu                     India           1ms
+27.0844, 93.6053          Papum Pare                Arunanchal Pradesh             India           0ms
+
+BUILD SUCCESSFUL in 1s
